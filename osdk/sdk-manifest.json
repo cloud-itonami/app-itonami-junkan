@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-junkan-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiJunkan",
+  "ontologySha256": "62828fb1125dafd3ff6beffb4d45f3a934bbde556c1eacb610dc4b0c4de76e3c",
+  "ontologyMetadataSha256": "728c2222b2390b574e4dd3e39d53f8cb99cac1c1fdc7c2f0c20a8e36ee82ec3c",
+  "sdkTreeSha256": "3bca5247ed85c35424303324dda5c8438a950e9f0efc33e5942c4d9eea330f03",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a2625a853fce0c31fe33a600a95bc98755edd01bc812b111df2dde4f2787a1ea"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e12e6199ce6865d99c560c93905c16c5400a8eca277b8d33a77c14b7493311bc"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "61483a074596130d752a5decdcc66f927619fffa1722b7c5671fbc9ff9f82dea"
+    },
+    {
+      "path": "sdk/ontology/actions/conductSilenReview.ts",
+      "sha256": "0bb82165aa9d819a7c593a3d8c0001f5371a5ad9dabf075dc66c1e237a2d72f3"
+    },
+    {
+      "path": "sdk/ontology/actions/detectRegimeShift.ts",
+      "sha256": "56e3f67e9c98b580fca25bc9d6961cb1f76fba1e2b7d0cb7ef6c352ba2c9fef9"
+    },
+    {
+      "path": "sdk/ontology/actions/identifyLeveragePoint.ts",
+      "sha256": "b739943f325cfba6ed38fea43d6078b2945db020bc7da03328b15dc1b80f62ac"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCausalLoopFinding.ts",
+      "sha256": "7684fbbb7d1d7f6b39ea3ba2fd45276d3ef1838442f0f1c9ed8b5c6b1b24565d"
+    },
+    {
+      "path": "sdk/ontology/actions/updateCountryRegionActor.ts",
+      "sha256": "8720c1205f673bc5a65bce96bc9fae336034f6371a7446174ab4a1813473c810"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "327b9150ba5f51d80c433b08d78401d1a56795d74b541d795f0fec56fda7ebd5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e2ba25f51ef9dbdcfe8d2ab7410d7967889318830c9106e978fdf7326fbea7fc"
+    },
+    {
+      "path": "sdk/ontology/objects/CausalLoopFinding.ts",
+      "sha256": "325270f4c5ced5ef0c2e15baed776335b402945626b2fb76576272706035595a"
+    },
+    {
+      "path": "sdk/ontology/objects/CountryRegionActor.ts",
+      "sha256": "86e9b7982383cd531b6c516b75c359dfe9c5947e01bfc07cce0a50c5048d5556"
+    },
+    {
+      "path": "sdk/ontology/objects/LeveragePointFinding.ts",
+      "sha256": "b378ea7de82315d5e9e68d9d1e2e1b37e3c0d46b28a99eeb5ace8936d7fcb542"
+    },
+    {
+      "path": "sdk/ontology/objects/RegimeShiftEvent.ts",
+      "sha256": "41810d437f98772fd306ea98cd7606608bd3fb6f9f987be923a7646a6980673e"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenJunkanReview.ts",
+      "sha256": "256a93c38002d8ea04a8c5eee08453fbb19349d6342c0e514050a0c60a3dcba5"
+    },
+    {
+      "path": "sdk/ontology/objects/SocietalStockObservation.ts",
+      "sha256": "4555a338beef78a4f91411fda53ef5e5bd3a0122a5d95dbc2b575ac556c74717"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
