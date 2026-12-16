@@ -17,24 +17,34 @@ import type {
 
 export namespace LeveragePointFinding {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expectedEffectMagnitude'
+    | 'expectedImpactScore'
+    | 'findingId'
     | 'governanceStatus'
     | 'identifiedAt'
     | 'interventionDescription'
-    | 'isDryRun'
     | 'leverageId'
-    | 'targetLoopId'
+    | 'leverageTier'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requiresGovernanceReview'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly targetedFindings: CausalLoopFinding.ObjectSet;
+    readonly identifyingFinding: $SingleLinkAccessor<CausalLoopFinding>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +66,15 @@ export namespace LeveragePointFinding {
     /**
      *   property status: active
      *
-     *   display name: 'ExpectedEffectMagnitude'
+     *   display name: 'ExpectedImpactScore'
      */
-    readonly expectedEffectMagnitude: $PropType['double'] | undefined;
+    readonly expectedImpactScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FindingId'
+     */
+    readonly findingId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +96,33 @@ export namespace LeveragePointFinding {
     /**
      *   property status: active
      *
-     *   display name: 'IsDryRun'
-     */
-    readonly isDryRun: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LeverageId'
      */
     readonly leverageId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TargetLoopId'
+     *   display name: 'LeverageTier'
      */
-    readonly targetLoopId: $PropType['string'] | undefined;
+    readonly leverageTier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiresGovernanceReview'
+     */
+    readonly requiresGovernanceReview: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +165,8 @@ export interface LeveragePointFinding extends $ObjectTypeDefinition {
     strictProps: LeveragePointFinding.StrictProps;
     requiredProps: 'leverageId';
     apiName: 'LeveragePointFinding';
-    description: 'A Meadows-style leverage-point candidate identified within a causal loop, indicating where minimal intervention could yield disproportionate systemic effect.';
-    displayName: 'レバレッジポイント発見';
+    description: 'An append-only finding identifying a Meadows-style leverage point candidate within a societal system.';
+    displayName: 'Leverage Point Finding';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +174,24 @@ export interface LeveragePointFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetedFindings: $ObjectMetadata.Link<CausalLoopFinding, true>;
+      identifyingFinding: $ObjectMetadata.Link<CausalLoopFinding, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'leverageId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +213,15 @@ export interface LeveragePointFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpectedEffectMagnitude'
+       *   display name: 'ExpectedImpactScore'
        */
-      expectedEffectMagnitude: $PropertyDef<'double', 'nullable', 'single'>;
+      expectedImpactScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FindingId'
+       */
+      findingId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +243,33 @@ export interface LeveragePointFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDryRun'
-       */
-      isDryRun: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LeverageId'
        */
       leverageId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetLoopId'
+       *   display name: 'LeverageTier'
        */
-      targetLoopId: $PropertyDef<'string', 'nullable', 'single'>;
+      leverageTier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiresGovernanceReview'
+       */
+      requiresGovernanceReview: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

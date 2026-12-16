@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace conductSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,22 +35,40 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'string';
     };
-    findingsReviewedCount: {
-      displayName: 'FindingsReviewedCount';
+    findingsCount: {
+      displayName: 'FindingsCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
-    };
-    governanceAsymmetryNoted: {
-      displayName: 'GovernanceAsymmetryNoted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isDryRun: {
+      displayName: 'IsDryRun';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    observerActorId: {
+      displayName: 'ObserverActorId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     reviewedAt: {
@@ -65,12 +89,6 @@ export namespace conductSilenReview {
       nullable: false;
       type: 'string';
     };
-    signerStatus: {
-      displayName: 'SignerStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -86,28 +104,34 @@ export namespace conductSilenReview {
   };
 
   /**
-   * Initiates a self-audit review cycle for junkan's own findings and governance-asymmetry instruments.
+   * Creates an append-only governance-asymmetry review instrument covering specified findings and scope.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingsReviewedCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly governanceAsymmetryNoted: ActionParam.PrimitiveType<'boolean'>;
+    readonly findingsCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isDryRun?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly observerActorId: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly reviewId: ActionParam.PrimitiveType<'string'>;
 
     readonly reviewScope: ActionParam.PrimitiveType<'string'>;
-
-    readonly signerStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace conductSilenReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a self-audit review cycle for junkan's own findings and governance-asymmetry instruments.
+     * Creates an append-only governance-asymmetry review instrument covering specified findings and scope.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductSilenReview.Params,
@@ -132,30 +156,33 @@ export namespace conductSilenReview {
 }
 
 /**
- * Initiates a self-audit review cycle for junkan's own findings and governance-asymmetry instruments.
+ * Creates an append-only governance-asymmetry review instrument covering specified findings and scope.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} findingsReviewedCount
- * @param {ActionParam.PrimitiveType<"boolean">} governanceAsymmetryNoted
+ * @param {ActionParam.PrimitiveType<"integer">} findingsCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDryRun]
+ * @param {ActionParam.PrimitiveType<"string">} observerActorId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
  * @param {ActionParam.PrimitiveType<"string">} reviewId
  * @param {ActionParam.PrimitiveType<"string">} reviewScope
- * @param {ActionParam.PrimitiveType<"string">} [signerStatus]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface conductSilenReview extends ActionDefinition<conductSilenReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductSilenReview';
-    description: "Initiates a self-audit review cycle for junkan's own findings and governance-asymmetry instruments.";
-    displayName: '実施静寂レビュー';
+    description: 'Creates an append-only governance-asymmetry review instrument covering specified findings and scope.';
+    displayName: 'Conduct Silent Junkan Review';
     modifiedEntities: {
       SilenJunkanReview: {
         created: true;

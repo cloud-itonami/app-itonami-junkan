@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SocietalStockObservation } from './SocietalStockObservation.js';
+import type { CausalLoopFinding } from './CausalLoopFinding.js';
+import type { RegimeShiftEvent } from './RegimeShiftEvent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +19,24 @@ import type {
 export namespace CountryRegionActor {
   export type PropertyKeys =
     | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'demographicProfile'
     | 'egressPermitted'
     | 'executionMode'
-    | 'governanceLevel'
+    | 'governanceAsymmetryIndex'
     | 'governanceStatus'
-    | 'isicSectorCode'
+    | 'isActive'
     | 'lastUpdated'
-    | 'regionName'
+    | 'ontologyVerificationState'
+    | 'populationEstimate'
+    | 'regionCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly stockObservations: SocietalStockObservation.ObjectSet;
+    readonly experiencedShifts: RegimeShiftEvent.ObjectSet;
+    readonly producedFindings: CausalLoopFinding.ObjectSet;
   }
 
   export interface Props {
@@ -44,15 +49,15 @@ export namespace CountryRegionActor {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DemographicProfile'
+     *   display name: 'CreatedAt'
      */
-    readonly demographicProfile: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +73,9 @@ export namespace CountryRegionActor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceLevel'
+     *   display name: 'GovernanceAsymmetryIndex'
      */
-    readonly governanceLevel: $PropType['integer'] | undefined;
+    readonly governanceAsymmetryIndex: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +85,9 @@ export namespace CountryRegionActor {
     /**
      *   property status: active
      *
-     *   display name: 'IsicSectorCode'
+     *   display name: 'IsActive'
      */
-    readonly isicSectorCode: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +97,27 @@ export namespace CountryRegionActor {
     /**
      *   property status: active
      *
-     *   display name: 'RegionName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regionName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PopulationEstimate'
+     */
+    readonly populationEstimate: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionCode'
+     */
+    readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +160,8 @@ export interface CountryRegionActor extends $ObjectTypeDefinition {
     strictProps: CountryRegionActor.StrictProps;
     requiredProps: 'actorId';
     apiName: 'CountryRegionActor';
-    description: 'A country or region entity tracked within the junkan feedback-loop analysis, serving as a contextual actor in societal stock and loop observations.';
-    displayName: '国・地域アクター';
+    description: 'A country or region tracked as an actor within the societal feedback-loop model, with demographic and governance context.';
+    displayName: 'Country-Region Actor';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +169,14 @@ export interface CountryRegionActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      stockObservations: $ObjectMetadata.Link<SocietalStockObservation, true>;
+      experiencedShifts: $ObjectMetadata.Link<RegimeShiftEvent, true>;
+      producedFindings: $ObjectMetadata.Link<CausalLoopFinding, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'actorId';
@@ -167,15 +191,15 @@ export interface CountryRegionActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DemographicProfile'
+       *   display name: 'CreatedAt'
        */
-      demographicProfile: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +215,9 @@ export interface CountryRegionActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceLevel'
+       *   display name: 'GovernanceAsymmetryIndex'
        */
-      governanceLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      governanceAsymmetryIndex: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +227,9 @@ export interface CountryRegionActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicSectorCode'
+       *   display name: 'IsActive'
        */
-      isicSectorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +239,27 @@ export interface CountryRegionActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegionName'
+       *   display name: 'OntologyVerificationState'
        */
-      regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PopulationEstimate'
+       */
+      populationEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionCode'
+       */
+      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

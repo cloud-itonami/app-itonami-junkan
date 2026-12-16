@@ -2,6 +2,7 @@ export {
   conductSilenReview,
   detectRegimeShift,
   identifyLeveragePoint,
+  logSocietalStockObservation,
   recordCausalLoopFinding,
   updateCountryRegionActor,
 } from './ontology/actions.js';
@@ -13,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CausalLoopFinding,
   CountryRegionActor,
+  RepositoryAnchor,
   LeveragePointFinding,
+  SekaiShushuDomain,
   RegimeShiftEvent,
   SilenJunkanReview,
   SocietalStockObservation,

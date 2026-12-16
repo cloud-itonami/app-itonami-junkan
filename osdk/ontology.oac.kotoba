@@ -6,111 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-junkan")
   (:iri-base "https://itonami.cloud/ns/junkan-societal-feedback-loop#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :junkan-societal-feedback-loop/CausalLoopFinding
     (:extends [:kotoba/Resource])
-    (:implements [:junkan-societal-feedback-loop/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :junkan-societal-feedback-loop/findingId)
-    (:required [:junkan-societal-feedback-loop/findingId :junkan-societal-feedback-loop/loopType :junkan-societal-feedback-loop/loopState :junkan-societal-feedback-loop/confidenceScore :junkan-societal-feedback-loop/observedAt :junkan-societal-feedback-loop/isDisclosedHypothesis :junkan-societal-feedback-loop/eventId :junkan-societal-feedback-loop/leverageId :junkan-societal-feedback-loop/reviewId])
-    (:invariant "A CausalLoopFinding must always be marked as a disclosed hypothesis (isDisclosedHypothesis=true) and must never contain prescriptive or actu")
-    (:meaning "analysis-organ-finding"))
-
-  (class :junkan-societal-feedback-loop/SocietalStockObservation
-    (:extends [:kotoba/Resource])
-    (:implements [:junkan-societal-feedback-loop/DomainGovernedArtifact])
-    (:primary-key :junkan-societal-feedback-loop/observationId)
-    (:required [:junkan-societal-feedback-loop/observationId :junkan-societal-feedback-loop/stockName :junkan-societal-feedback-loop/stockValue :junkan-societal-feedback-loop/flowDirection :junkan-societal-feedback-loop/observedAt :junkan-societal-feedback-loop/dataProvenance :junkan-societal-feedback-loop/findingId :junkan-societal-feedback-loop/actorId])
-    (:invariant "A SocietalStockObservation must derive exclusively from passive, public, aggregate data sources; no active intervention data or transactiona")
-    (:meaning "passive-data-observer"))
-
-  (class :junkan-societal-feedback-loop/RegimeShiftEvent
-    (:extends [:kotoba/Resource])
-    (:implements [:junkan-societal-feedback-loop/DomainGovernedArtifact])
-    (:primary-key :junkan-societal-feedback-loop/eventId)
-    (:required [:junkan-societal-feedback-loop/eventId :junkan-societal-feedback-loop/previousState :junkan-societal-feedback-loop/currentState :junkan-societal-feedback-loop/triggerDescription :junkan-societal-feedback-loop/detectedAt :junkan-societal-feedback-loop/isTransitioning])
-    (:invariant "A RegimeShiftEvent must reference at least one CausalLoopFinding via the regimeShiftAffectsLoop link and must record both previousState and")
-    (:meaning "transition-detector"))
-
-  (class :junkan-societal-feedback-loop/LeveragePointFinding
-    (:extends [:kotoba/Resource])
-    (:implements [:junkan-societal-feedback-loop/DomainGovernedArtifact])
-    (:primary-key :junkan-societal-feedback-loop/leverageId)
-    (:required [:junkan-societal-feedback-loop/leverageId :junkan-societal-feedback-loop/targetLoopId :junkan-societal-feedback-loop/interventionDescription :junkan-societal-feedback-loop/expectedEffectMagnitude :junkan-societal-feedback-loop/identifiedAt :junkan-societal-feedback-loop/isDryRun])
-    (:invariant "A LeveragePointFinding must be linked to exactly one CausalLoopFinding and must remain in dry-run mode (isDryRun=true) until signed under a")
-    (:meaning "meadows-candidate"))
-
-  (class :junkan-societal-feedback-loop/SilenJunkanReview
-    (:extends [:kotoba/Resource])
-    (:implements [:junkan-societal-feedback-loop/DomainGovernedArtifact])
-    (:primary-key :junkan-societal-feedback-loop/reviewId)
-    (:required [:junkan-societal-feedback-loop/reviewId :junkan-societal-feedback-loop/reviewScope :junkan-societal-feedback-loop/findingsReviewedCount :junkan-societal-feedback-loop/governanceAsymmetryNoted :junkan-societal-feedback-loop/reviewedAt :junkan-societal-feedback-loop/signerStatus])
-    (:invariant "A SilenJunkanReview must cover all CausalLoopFinding records created since the last review timestamp and must record signerStatus to maintai")
-    (:meaning "self-audit-instrument"))
+    (:required [:junkan-societal-feedback-loop/findingId :junkan-societal-feedback-loop/loopType :junkan-societal-feedback-loop/loopPolarity :junkan-societal-feedback-loop/confidenceScore :junkan-societal-feedback-loop/observedAt :junkan-societal-feedback-loop/isDisclosedHypothesis :junkan-societal-feedback-loop/actorId :junkan-societal-feedback-loop/reviewId :junkan-societal-feedback-loop/observationId])
+    (:invariant "A CausalLoopFinding must always be marked as a disclosed hypothesis (isDisclosedHypothesis=true) and must never assert proven causation; con")
+    (:meaning "governs the lifecycle and validity constraints of causal-loop findings"))
 
   (class :junkan-societal-feedback-loop/CountryRegionActor
     (:extends [:kotoba/Resource])
-    (:implements [:junkan-societal-feedback-loop/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :junkan-societal-feedback-loop/actorId)
-    (:required [:junkan-societal-feedback-loop/actorId :junkan-societal-feedback-loop/regionName :junkan-societal-feedback-loop/isicSectorCode :junkan-societal-feedback-loop/demographicProfile :junkan-societal-feedback-loop/governanceLevel :junkan-societal-feedback-loop/lastUpdated])
-    (:invariant "A CountryRegionActor must have a valid ISIC Rev.5 sector code and a governanceLevel between 1 and 6; it serves only as analytical context an")
-    (:meaning "contextual-actor"))
+    (:required [:junkan-societal-feedback-loop/actorId :junkan-societal-feedback-loop/regionCode :junkan-societal-feedback-loop/populationEstimate :junkan-societal-feedback-loop/governanceAsymmetryIndex :junkan-societal-feedback-loop/lastUpdated :junkan-societal-feedback-loop/isActive])
+    (:invariant "An actor must have a valid regionCode and populationEstimate >= 0; governanceAsymmetryIndex must remain in [0.0, 1.0]; once deactivated (isA")
+    (:meaning "defines the actor boundary for country-region tracking within the feedback-loop model"))
 
-  (relation :junkan-societal-feedback-loop/causalLoopContainsFinding
+  (class :junkan-societal-feedback-loop/LeveragePointFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :junkan-societal-feedback-loop/leverageId)
+    (:required [:junkan-societal-feedback-loop/leverageId :junkan-societal-feedback-loop/leverageTier :junkan-societal-feedback-loop/interventionDescription :junkan-societal-feedback-loop/expectedImpactScore :junkan-societal-feedback-loop/identifiedAt :junkan-societal-feedback-loop/requiresGovernanceReview :junkan-societal-feedback-loop/findingId])
+    (:invariant "A LeveragePointFinding must be linked to at least one CausalLoopFinding; if requiresGovernanceReview=true, the finding must not be treated a")
+    (:meaning "enforces Meadows leverage-point classification and governance-review gating"))
+
+  (class :junkan-societal-feedback-loop/RegimeShiftEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :junkan-societal-feedback-loop/shiftId)
+    (:required [:junkan-societal-feedback-loop/shiftId :junkan-societal-feedback-loop/shiftDirection :junkan-societal-feedback-loop/triggerDescription :junkan-societal-feedback-loop/severityIndex :junkan-societal-feedback-loop/detectedAt :junkan-societal-feedback-loop/isReversible :junkan-societal-feedback-loop/actorId])
+    (:invariant "A RegimeShiftEvent must have a non-empty triggerDescription and severityIndex in [0.0, 1.0]; shiftDirection must be one of the three defined")
+    (:meaning "governs the detection and classification of regime-shift events"))
+
+  (class :junkan-societal-feedback-loop/SilenJunkanReview
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :junkan-societal-feedback-loop/reviewId)
+    (:required [:junkan-societal-feedback-loop/reviewId :junkan-societal-feedback-loop/observerActorId :junkan-societal-feedback-loop/reviewScope :junkan-societal-feedback-loop/findingsCount :junkan-societal-feedback-loop/reviewedAt :junkan-societal-feedback-loop/isDryRun])
+    (:invariant "A SilenJunkanReview must have findingsCount >= 0 and isDryRun=true until the reviewing actor holds its own mesh-runtime key; once signed, is")
+    (:meaning "enforces the append-only, non-broadcast nature of silent review instruments"))
+
+  (class :junkan-societal-feedback-loop/SocietalStockObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :junkan-societal-feedback-loop/observationId)
+    (:required [:junkan-societal-feedback-loop/observationId :junkan-societal-feedback-loop/stockVariableName :junkan-societal-feedback-loop/stockValue :junkan-societal-feedback-loop/flowRate :junkan-societal-feedback-loop/observedAt :junkan-societal-feedback-loop/dataSource])
+    (:invariant "Every observation must have a non-empty dataSource and observedAt timestamp; flowRate must be a finite number; observations are append-only")
+    (:meaning "ensures data provenance and temporal consistency for stock observations"))
+
+  (relation :junkan-societal-feedback-loop/actorProducesFinding
+    (:from :junkan-societal-feedback-loop/CountryRegionActor)
+    (:to :junkan-societal-feedback-loop/CausalLoopFinding)
+    (:foreign-key :junkan-societal-feedback-loop/actorId))
+
+  (relation :junkan-societal-feedback-loop/findingIdentifiesLeverage
     (:from :junkan-societal-feedback-loop/CausalLoopFinding)
-    (:to :junkan-societal-feedback-loop/SocietalStockObservation)
+    (:to :junkan-societal-feedback-loop/LeveragePointFinding)
     (:foreign-key :junkan-societal-feedback-loop/findingId))
 
-  (relation :junkan-societal-feedback-loop/regimeShiftAffectsLoop
-    (:from :junkan-societal-feedback-loop/RegimeShiftEvent)
-    (:to :junkan-societal-feedback-loop/CausalLoopFinding)
-    (:foreign-key :junkan-societal-feedback-loop/eventId))
+  (relation :junkan-societal-feedback-loop/actorExperiencesShift
+    (:from :junkan-societal-feedback-loop/CountryRegionActor)
+    (:to :junkan-societal-feedback-loop/RegimeShiftEvent)
+    (:foreign-key :junkan-societal-feedback-loop/actorId))
 
-  (relation :junkan-societal-feedback-loop/leveragePointTargetsLoop
-    (:from :junkan-societal-feedback-loop/LeveragePointFinding)
-    (:to :junkan-societal-feedback-loop/CausalLoopFinding)
-    (:foreign-key :junkan-societal-feedback-loop/leverageId))
-
-  (relation :junkan-societal-feedback-loop/reviewCoversFinding
+  (relation :junkan-societal-feedback-loop/reviewCoversFindings
     (:from :junkan-societal-feedback-loop/SilenJunkanReview)
     (:to :junkan-societal-feedback-loop/CausalLoopFinding)
     (:foreign-key :junkan-societal-feedback-loop/reviewId))
 
-  (relation :junkan-societal-feedback-loop/actorParticipatesInLoop
-    (:from :junkan-societal-feedback-loop/CountryRegionActor)
-    (:to :junkan-societal-feedback-loop/SocietalStockObservation)
-    (:foreign-key :junkan-societal-feedback-loop/actorId))
+  (relation :junkan-societal-feedback-loop/observationFeedsLoop
+    (:from :junkan-societal-feedback-loop/SocietalStockObservation)
+    (:to :junkan-societal-feedback-loop/CausalLoopFinding)
+    (:foreign-key :junkan-societal-feedback-loop/observationId))
+
+  (cross-relation :junkan-societal-feedback-loop/junkanSocietalFeedbackLoopToRepositoryAnchor
+    (:from :junkan-societal-feedback-loop/CausalLoopFinding)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :junkan-societal-feedback-loop/repositoryAnchorId))
+
+  (cross-relation :junkan-societal-feedback-loop/junkanSocietalFeedbackLoopToCanonicalParent
+    (:from :junkan-societal-feedback-loop/CausalLoopFinding)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :junkan-societal-feedback-loop/canonicalTargetId))
 
   (action :junkan-societal-feedback-loop/record-causal-loop-finding
     (:target :junkan-societal-feedback-loop/CausalLoopFinding)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends a new causal-loop finding to the junkan observation record, classifying loop state and confidence."))
-
-  (action :junkan-societal-feedback-loop/detect-regime-shift
-    (:target :junkan-societal-feedback-loop/RegimeShiftEvent)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Records a detected regime-shift event when a causal loop transitions between states."))
-
-  (action :junkan-societal-feedback-loop/identify-leverage-point
-    (:target :junkan-societal-feedback-loop/LeveragePointFinding)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Identifies and records a Meadows-style leverage-point candidate within an existing causal loop."))
-
-  (action :junkan-societal-feedback-loop/conduct-silen-review
-    (:target :junkan-societal-feedback-loop/SilenJunkanReview)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Initiates a self-audit review cycle for junkan's own findings and governance-asymmetry instruments."))
+    (:meaning "Appends a new causal-loop finding to the ontology, classifying loop type, polarity, and confidence."))
 
   (action :junkan-societal-feedback-loop/update-country-region-actor
     (:target :junkan-societal-feedback-loop/CountryRegionActor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates demographic, governance, or sector metadata for a tracked country-region actor."))
+    (:meaning "Updates demographic estimates, governance-asymmetry index, or activity status for a tracked actor."))
+
+  (action :junkan-societal-feedback-loop/identify-leverage-point
+    (:target :junkan-societal-feedback-loop/LeveragePointFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a Meadows-style leverage-point candidate linked to an existing causal-loop finding."))
+
+  (action :junkan-societal-feedback-loop/detect-regime-shift
+    (:target :junkan-societal-feedback-loop/RegimeShiftEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a detected regime shift event with direction, trigger, severity, and reversibility assessment."))
+
+  (action :junkan-societal-feedback-loop/conduct-silen-review
+    (:target :junkan-societal-feedback-loop/SilenJunkanReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates an append-only governance-asymmetry review instrument covering specified findings and scope."))
+
+  (action :junkan-societal-feedback-loop/log-societal-stock-observation
+    (:target :junkan-societal-feedback-loop/SocietalStockObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new societal stock observation with value, flow rate, and data provenance."))
 
 )
