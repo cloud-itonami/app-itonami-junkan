@@ -1,10 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SocietalStockObservation } from './SocietalStockObservation.js';
-import type { RegimeShiftEvent } from './RegimeShiftEvent.js';
+import type { CountryRegionActor } from './CountryRegionActor.js';
 import type { LeveragePointFinding } from './LeveragePointFinding.js';
 import type { SilenJunkanReview } from './SilenJunkanReview.js';
+import type { SocietalStockObservation } from './SocietalStockObservation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,30 +22,47 @@ import type {
 
 export namespace CausalLoopFinding {
   export type PropertyKeys =
+    | 'actorId'
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
-    | 'eventId'
     | 'executionMode'
     | 'findingId'
     | 'governanceStatus'
     | 'isDisclosedHypothesis'
-    | 'leverageId'
-    | 'loopState'
+    | 'loopPolarity'
     | 'loopType'
+    | 'observationId'
     | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewingRecord: $SingleLinkAccessor<SilenJunkanReview>;
-    readonly sourceLeveragePoint: $SingleLinkAccessor<LeveragePointFinding>;
-    readonly stockObservations: SocietalStockObservation.ObjectSet;
-    readonly triggeringEvent: $SingleLinkAccessor<RegimeShiftEvent>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly coveringReview: $SingleLinkAccessor<SilenJunkanReview>;
+    readonly fedLoopFinding: $SingleLinkAccessor<SocietalStockObservation>;
+    readonly identifiedLeveragePoints: LeveragePointFinding.ObjectSet;
+    readonly producingActor: $SingleLinkAccessor<CountryRegionActor>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorId'
+     */
+    readonly actorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +81,6 @@ export namespace CausalLoopFinding {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventId'
-     */
-    readonly eventId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +108,9 @@ export namespace CausalLoopFinding {
     /**
      *   property status: active
      *
-     *   display name: 'LeverageId'
+     *   display name: 'LoopPolarity'
      */
-    readonly leverageId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LoopState'
-     */
-    readonly loopState: $PropType['string'] | undefined;
+    readonly loopPolarity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,9 +120,27 @@ export namespace CausalLoopFinding {
     /**
      *   property status: active
      *
+     *   display name: 'ObservationId'
+     */
+    readonly observationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ObservedAt'
      */
     readonly observedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -164,8 +189,8 @@ export interface CausalLoopFinding extends $ObjectTypeDefinition {
     strictProps: CausalLoopFinding.StrictProps;
     requiredProps: 'findingId';
     apiName: 'CausalLoopFinding';
-    description: 'An append-only structured finding describing a reinforcing or balancing causal loop identified through systems-dynamics analysis.';
-    displayName: '因果ループ発見';
+    description: 'An append-only structured finding describing a reinforcing or balancing causal loop detected in societal system-dynamics data.';
+    displayName: 'Causal Loop Finding';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,21 +198,35 @@ export interface CausalLoopFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewingRecord: $ObjectMetadata.Link<SilenJunkanReview, false>;
-      sourceLeveragePoint: $ObjectMetadata.Link<LeveragePointFinding, false>;
-      stockObservations: $ObjectMetadata.Link<SocietalStockObservation, true>;
-      triggeringEvent: $ObjectMetadata.Link<RegimeShiftEvent, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      coveringReview: $ObjectMetadata.Link<SilenJunkanReview, false>;
+      fedLoopFinding: $ObjectMetadata.Link<SocietalStockObservation, false>;
+      identifiedLeveragePoints: $ObjectMetadata.Link<LeveragePointFinding, true>;
+      producingActor: $ObjectMetadata.Link<CountryRegionActor, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'findingId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorId'
+       */
+      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,12 +245,6 @@ export interface CausalLoopFinding extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventId'
-       */
-      eventId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -239,15 +272,9 @@ export interface CausalLoopFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LeverageId'
+       *   display name: 'LoopPolarity'
        */
-      leverageId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LoopState'
-       */
-      loopState: $PropertyDef<'string', 'nullable', 'single'>;
+      loopPolarity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,9 +284,27 @@ export interface CausalLoopFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ObservationId'
+       */
+      observationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ObservedAt'
        */
       observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

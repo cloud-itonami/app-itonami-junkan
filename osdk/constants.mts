@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.junkansocietalfeedbackloop" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiJunkan" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Junkan Feedback-Loop Ontology" as const;
-export const ONTOLOGY_SUMMARY = "An analysis-only ontology for observing societal feedback loops, stocks, flows, and leverage points within the Tamaki artificial organism governance framework." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Append-only societal feedback-loop observer ontology modelling causal loops, leverage points, regime shifts, and governance-asymmetry instruments for analysis-only hypothesis generation." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "junkanSocietalFeedbackLoopToRepositoryAnchor",
+    "fromObject": "CausalLoopFinding",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "junkanSocietalFeedbackLoopToCanonicalParent",
+    "fromObject": "CausalLoopFinding",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/junkan-societal-feedback-loop-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -18,32 +40,36 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "CausalLoopFinding": "findingId",
-  "SocietalStockObservation": "observationId",
-  "RegimeShiftEvent": "eventId",
+  "CountryRegionActor": "actorId",
   "LeveragePointFinding": "leverageId",
+  "RegimeShiftEvent": "shiftId",
   "SilenJunkanReview": "reviewId",
-  "CountryRegionActor": "actorId"
+  "SocietalStockObservation": "observationId"
 } as const;
 export const ACTION_BINDINGS = {
   "record-causal-loop-finding": {
     "objectType": "CausalLoopFinding",
     "primaryKey": "findingId"
   },
-  "detect-regime-shift": {
-    "objectType": "RegimeShiftEvent",
-    "primaryKey": "eventId"
+  "update-country-region-actor": {
+    "objectType": "CountryRegionActor",
+    "primaryKey": "actorId"
   },
   "identify-leverage-point": {
     "objectType": "LeveragePointFinding",
     "primaryKey": "leverageId"
   },
+  "detect-regime-shift": {
+    "objectType": "RegimeShiftEvent",
+    "primaryKey": "shiftId"
+  },
   "conduct-silen-review": {
     "objectType": "SilenJunkanReview",
     "primaryKey": "reviewId"
   },
-  "update-country-region-actor": {
-    "objectType": "CountryRegionActor",
-    "primaryKey": "actorId"
+  "log-societal-stock-observation": {
+    "objectType": "SocietalStockObservation",
+    "primaryKey": "observationId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

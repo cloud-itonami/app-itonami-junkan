@@ -2,8 +2,8 @@
   "actionTypes": {
     "conduct-silen-review": {
       "apiName": "conduct-silen-review",
-      "description": "Initiates a self-audit review cycle for junkan's own findings and governance-asymmetry instruments.",
-      "displayName": "実施静寂レビュー",
+      "description": "Creates an append-only governance-asymmetry review instrument covering specified findings and scope.",
+      "displayName": "Conduct Silent Junkan Review",
       "operations": [
         {
           "objectTypeApiName": "SilenJunkanReview",
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -56,21 +65,12 @@
             }
           }
         },
-        "findingsReviewedCount": {
+        "findingsCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "FindingsReviewedCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceAsymmetryNoted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "GovernanceAsymmetryNoted",
+          "displayName": "FindingsCount",
           "required": true,
           "typeClasses": []
         },
@@ -108,6 +108,42 @@
               }
             }
           }
+        },
+        "isDryRun": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDryRun",
+          "required": false,
+          "typeClasses": []
+        },
+        "observerActorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObserverActorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "reviewId": {
           "dataType": {
@@ -136,15 +172,6 @@
           "required": false,
           "typeClasses": []
         },
-        "signerStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignerStatus",
-          "required": false,
-          "typeClasses": []
-        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -169,8 +196,8 @@
     },
     "detect-regime-shift": {
       "apiName": "detect-regime-shift",
-      "description": "Records a detected regime-shift event when a causal loop transitions between states.",
-      "displayName": "検出体制転換",
+      "description": "Logs a detected regime shift event with direction, trigger, severity, and reversibility assessment.",
+      "displayName": "Detect Regime Shift",
       "operations": [
         {
           "objectTypeApiName": "RegimeShiftEvent",
@@ -178,21 +205,30 @@
         }
       ],
       "parameters": {
+        "actorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentState",
           "required": true,
           "typeClasses": []
         },
@@ -211,15 +247,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventId",
           "required": true,
           "typeClasses": []
         },
@@ -285,21 +312,57 @@
             }
           }
         },
-        "isTransitioning": {
+        "isReversible": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsTransitioning",
+          "displayName": "IsReversible",
           "required": false,
           "typeClasses": []
         },
-        "previousState": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PreviousState",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityIndex": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SeverityIndex",
+          "required": true,
+          "typeClasses": []
+        },
+        "shiftDirection": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShiftDirection",
+          "required": true,
+          "typeClasses": []
+        },
+        "shiftId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShiftId",
           "required": true,
           "typeClasses": []
         },
@@ -336,8 +399,8 @@
     },
     "identify-leverage-point": {
       "apiName": "identify-leverage-point",
-      "description": "Identifies and records a Meadows-style leverage-point candidate within an existing causal loop.",
-      "displayName": "特定レバレッジポイント",
+      "description": "Records a Meadows-style leverage-point candidate linked to an existing causal-loop finding.",
+      "displayName": "Identify Leverage Point",
       "operations": [
         {
           "objectTypeApiName": "LeveragePointFinding",
@@ -345,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -390,13 +462,22 @@
             }
           }
         },
-        "expectedEffectMagnitude": {
+        "expectedImpactScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ExpectedEffectMagnitude",
+          "displayName": "ExpectedImpactScore",
           "required": true,
+          "typeClasses": []
+        },
+        "findingId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FindingId",
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -452,15 +533,6 @@
           "required": true,
           "typeClasses": []
         },
-        "isDryRun": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDryRun",
-          "required": false,
-          "typeClasses": []
-        },
         "leverageId": {
           "dataType": {
             "type": "string"
@@ -470,13 +542,40 @@
           "required": true,
           "typeClasses": []
         },
-        "targetLoopId": {
+        "leverageTier": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetLoopId",
+          "displayName": "LeverageTier",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiresGovernanceReview": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RequiresGovernanceReview",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -501,10 +600,204 @@
       "rid": "ri.action.identify-leverage-point",
       "status": "ACTIVE"
     },
+    "log-societal-stock-observation": {
+      "apiName": "log-societal-stock-observation",
+      "description": "Records a new societal stock observation with value, flow rate, and data provenance.",
+      "displayName": "Log Societal Stock Observation",
+      "operations": [
+        {
+          "objectTypeApiName": "SocietalStockObservation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dataSource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DataSource",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "flowRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FlowRate",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "observationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObservationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "observedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ObservedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stockValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StockValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "stockVariableName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StockVariableName",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.log-societal-stock-observation",
+      "status": "ACTIVE"
+    },
     "record-causal-loop-finding": {
       "apiName": "record-causal-loop-finding",
-      "description": "Appends a new causal-loop finding to the junkan observation record, classifying loop state and confidence.",
-      "displayName": "記録因果ループ発見",
+      "description": "Appends a new causal-loop finding to the ontology, classifying loop type, polarity, and confidence.",
+      "displayName": "Record Causal Loop Finding",
       "operations": [
         {
           "objectTypeApiName": "CausalLoopFinding",
@@ -512,6 +805,24 @@
         }
       ],
       "parameters": {
+        "actorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "confidenceScore": {
           "dataType": {
             "type": "double"
@@ -537,15 +848,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "eventId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventId",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -628,21 +930,12 @@
           "required": false,
           "typeClasses": []
         },
-        "leverageId": {
+        "loopPolarity": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LeverageId",
-          "required": false,
-          "typeClasses": []
-        },
-        "loopState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LoopState",
+          "displayName": "LoopPolarity",
           "required": true,
           "typeClasses": []
         },
@@ -655,12 +948,39 @@
           "required": true,
           "typeClasses": []
         },
+        "observationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObservationId",
+          "required": false,
+          "typeClasses": []
+        },
         "observedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "ObservedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -697,8 +1017,8 @@
     },
     "update-country-region-actor": {
       "apiName": "update-country-region-actor",
-      "description": "Updates demographic, governance, or sector metadata for a tracked country-region actor.",
-      "displayName": "更新国地域アクター",
+      "description": "Updates demographic estimates, governance-asymmetry index, or activity status for a tracked actor.",
+      "displayName": "Update Country-Region Actor",
       "operations": [
         {
           "objectTypeApiName": "CountryRegionActor",
@@ -715,21 +1035,21 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "demographicProfile": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DemographicProfile",
           "required": true,
           "typeClasses": []
         },
@@ -769,13 +1089,13 @@
             }
           }
         },
-        "governanceLevel": {
+        "governanceAsymmetryIndex": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "GovernanceLevel",
-          "required": false,
+          "displayName": "GovernanceAsymmetryIndex",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -813,13 +1133,13 @@
             }
           }
         },
-        "isicSectorCode": {
+        "isActive": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "IsicSectorCode",
-          "required": true,
+          "displayName": "IsActive",
+          "required": false,
           "typeClasses": []
         },
         "lastUpdated": {
@@ -831,13 +1151,40 @@
           "required": false,
           "typeClasses": []
         },
-        "regionName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "populationEstimate": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PopulationEstimate",
           "required": true,
+          "typeClasses": []
+        },
+        "regionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegionCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -865,117 +1212,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-junkan under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CausalLoopFinding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,38 +1323,56 @@
       },
       "linkTypes": [
         {
-          "apiName": "stockObservations",
+          "apiName": "producingActor",
+          "cardinality": "ONE",
+          "displayName": "producingActor",
+          "foreignKeyPropertyApiName": "actorId",
+          "linkTypeRid": "ri.CountryRegionActor.actor-produces-finding.CausalLoopFinding",
+          "objectTypeApiName": "CountryRegionActor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "identifiedLeveragePoints",
           "cardinality": "MANY",
-          "displayName": "stockObservations",
-          "linkTypeRid": "ri.CausalLoopFinding.causal-loop-contains-finding.SocietalStockObservation",
-          "objectTypeApiName": "SocietalStockObservation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "triggeringEvent",
-          "cardinality": "ONE",
-          "displayName": "triggeringEvent",
-          "foreignKeyPropertyApiName": "eventId",
-          "linkTypeRid": "ri.RegimeShiftEvent.regime-shift-affects-loop.CausalLoopFinding",
-          "objectTypeApiName": "RegimeShiftEvent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourceLeveragePoint",
-          "cardinality": "ONE",
-          "displayName": "sourceLeveragePoint",
-          "foreignKeyPropertyApiName": "leverageId",
-          "linkTypeRid": "ri.LeveragePointFinding.leverage-point-targets-loop.CausalLoopFinding",
+          "displayName": "identifiedLeveragePoints",
+          "linkTypeRid": "ri.CausalLoopFinding.finding-identifies-leverage.LeveragePointFinding",
           "objectTypeApiName": "LeveragePointFinding",
           "status": "ACTIVE"
         },
         {
-          "apiName": "reviewingRecord",
+          "apiName": "coveringReview",
           "cardinality": "ONE",
-          "displayName": "reviewingRecord",
+          "displayName": "coveringReview",
           "foreignKeyPropertyApiName": "reviewId",
-          "linkTypeRid": "ri.SilenJunkanReview.review-covers-finding.CausalLoopFinding",
+          "linkTypeRid": "ri.SilenJunkanReview.review-covers-findings.CausalLoopFinding",
           "objectTypeApiName": "SilenJunkanReview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "fedLoopFinding",
+          "cardinality": "ONE",
+          "displayName": "fedLoopFinding",
+          "foreignKeyPropertyApiName": "observationId",
+          "linkTypeRid": "ri.SocietalStockObservation.observation-feeds-loop.CausalLoopFinding",
+          "objectTypeApiName": "SocietalStockObservation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.junkan-societal-feedback-loop-to-repository-anchor.CausalLoopFinding",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.junkan-societal-feedback-loop-to-canonical-parent.CausalLoopFinding",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1023,8 +1380,8 @@
         "aliases": [],
         "apiName": "CausalLoopFinding",
         "datasources": [],
-        "description": "An append-only structured finding describing a reinforcing or balancing causal loop identified through systems-dynamics analysis.",
-        "displayName": "因果ループ発見",
+        "description": "An append-only structured finding describing a reinforcing or balancing causal loop detected in societal system-dynamics data.",
+        "displayName": "Causal Loop Finding",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1033,6 +1390,30 @@
         "pluralDisplayName": "",
         "primaryKey": "findingId",
         "properties": {
+          "actorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorId",
+            "rid": "ri.CausalLoopFinding.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CausalLoopFinding.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidenceScore": {
             "dataType": {
               "type": "double"
@@ -1063,18 +1444,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CausalLoopFinding.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventId",
-            "rid": "ri.CausalLoopFinding.eventId",
             "status": {
               "type": "active"
             },
@@ -1129,24 +1498,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leverageId": {
+          "loopPolarity": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LeverageId",
-            "rid": "ri.CausalLoopFinding.leverageId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "loopState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "LoopState",
-            "rid": "ri.CausalLoopFinding.loopState",
+            "displayName": "LoopPolarity",
+            "rid": "ri.CausalLoopFinding.loopPolarity",
             "status": {
               "type": "active"
             },
@@ -1165,12 +1522,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "observationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObservationId",
+            "rid": "ri.CausalLoopFinding.observationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "observedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "ObservedAt",
             "rid": "ri.CausalLoopFinding.observedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CausalLoopFinding.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CausalLoopFinding.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1223,7 +1616,7 @@
     "CountryRegionActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1232,11 +1625,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "stockObservations",
+          "apiName": "producedFindings",
           "cardinality": "MANY",
-          "displayName": "stockObservations",
-          "linkTypeRid": "ri.CountryRegionActor.actor-participates-in-loop.SocietalStockObservation",
-          "objectTypeApiName": "SocietalStockObservation",
+          "displayName": "producedFindings",
+          "linkTypeRid": "ri.CountryRegionActor.actor-produces-finding.CausalLoopFinding",
+          "objectTypeApiName": "CausalLoopFinding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "experiencedShifts",
+          "cardinality": "MANY",
+          "displayName": "experiencedShifts",
+          "linkTypeRid": "ri.CountryRegionActor.actor-experiences-shift.RegimeShiftEvent",
+          "objectTypeApiName": "RegimeShiftEvent",
           "status": "ACTIVE"
         }
       ],
@@ -1244,8 +1645,8 @@
         "aliases": [],
         "apiName": "CountryRegionActor",
         "datasources": [],
-        "description": "A country or region entity tracked within the junkan feedback-loop analysis, serving as a contextual actor in societal stock and loop observations.",
-        "displayName": "国・地域アクター",
+        "description": "A country or region tracked as an actor within the societal feedback-loop model, with demographic and governance context.",
+        "displayName": "Country-Region Actor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1266,24 +1667,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.CountryRegionActor.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CountryRegionActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "demographicProfile": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DemographicProfile",
-            "rid": "ri.CountryRegionActor.demographicProfile",
+            "displayName": "CreatedAt",
+            "rid": "ri.CountryRegionActor.createdAt",
             "status": {
               "type": "active"
             },
@@ -1314,12 +1715,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceLevel": {
+          "governanceAsymmetryIndex": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "GovernanceLevel",
-            "rid": "ri.CountryRegionActor.governanceLevel",
+            "displayName": "GovernanceAsymmetryIndex",
+            "rid": "ri.CountryRegionActor.governanceAsymmetryIndex",
             "status": {
               "type": "active"
             },
@@ -1338,12 +1739,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicSectorCode": {
+          "isActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "IsicSectorCode",
-            "rid": "ri.CountryRegionActor.isicSectorCode",
+            "displayName": "IsActive",
+            "rid": "ri.CountryRegionActor.isActive",
             "status": {
               "type": "active"
             },
@@ -1362,12 +1763,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionName",
-            "rid": "ri.CountryRegionActor.regionName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CountryRegionActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "populationEstimate": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PopulationEstimate",
+            "rid": "ri.CountryRegionActor.populationEstimate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionCode",
+            "rid": "ri.CountryRegionActor.regionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CountryRegionActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1408,7 +1845,7 @@
     "LeveragePointFinding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1417,10 +1854,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetedFindings",
-          "cardinality": "MANY",
-          "displayName": "targetedFindings",
-          "linkTypeRid": "ri.LeveragePointFinding.leverage-point-targets-loop.CausalLoopFinding",
+          "apiName": "identifyingFinding",
+          "cardinality": "ONE",
+          "displayName": "identifyingFinding",
+          "foreignKeyPropertyApiName": "findingId",
+          "linkTypeRid": "ri.CausalLoopFinding.finding-identifies-leverage.LeveragePointFinding",
           "objectTypeApiName": "CausalLoopFinding",
           "status": "ACTIVE"
         }
@@ -1429,8 +1867,8 @@
         "aliases": [],
         "apiName": "LeveragePointFinding",
         "datasources": [],
-        "description": "A Meadows-style leverage-point candidate identified within a causal loop, indicating where minimal intervention could yield disproportionate systemic effect.",
-        "displayName": "レバレッジポイント発見",
+        "description": "An append-only finding identifying a Meadows-style leverage point candidate within a societal system.",
+        "displayName": "Leverage Point Finding",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1439,6 +1877,18 @@
         "pluralDisplayName": "",
         "primaryKey": "leverageId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LeveragePointFinding.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1475,12 +1925,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expectedEffectMagnitude": {
+          "expectedImpactScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ExpectedEffectMagnitude",
-            "rid": "ri.LeveragePointFinding.expectedEffectMagnitude",
+            "displayName": "ExpectedImpactScore",
+            "rid": "ri.LeveragePointFinding.expectedImpactScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "findingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FindingId",
+            "rid": "ri.LeveragePointFinding.findingId",
             "status": {
               "type": "active"
             },
@@ -1523,18 +1985,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDryRun": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsDryRun",
-            "rid": "ri.LeveragePointFinding.isDryRun",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "leverageId": {
             "dataType": {
               "type": "string"
@@ -1547,12 +1997,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetLoopId": {
+          "leverageTier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetLoopId",
-            "rid": "ri.LeveragePointFinding.targetLoopId",
+            "displayName": "LeverageTier",
+            "rid": "ri.LeveragePointFinding.leverageTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LeveragePointFinding.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LeveragePointFinding.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresGovernanceReview": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresGovernanceReview",
+            "rid": "ri.LeveragePointFinding.requiresGovernanceReview",
             "status": {
               "type": "active"
             },
@@ -1593,7 +2079,7 @@
     "RegimeShiftEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1602,11 +2088,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "affectedFindings",
-          "cardinality": "MANY",
-          "displayName": "affectedFindings",
-          "linkTypeRid": "ri.RegimeShiftEvent.regime-shift-affects-loop.CausalLoopFinding",
-          "objectTypeApiName": "CausalLoopFinding",
+          "apiName": "experiencingActor",
+          "cardinality": "ONE",
+          "displayName": "experiencingActor",
+          "foreignKeyPropertyApiName": "actorId",
+          "linkTypeRid": "ri.CountryRegionActor.actor-experiences-shift.RegimeShiftEvent",
+          "objectTypeApiName": "CountryRegionActor",
           "status": "ACTIVE"
         }
       ],
@@ -1614,34 +2101,46 @@
         "aliases": [],
         "apiName": "RegimeShiftEvent",
         "datasources": [],
-        "description": "A detected event indicating a transition in a societal feedback-loop regime, such as a shift from vicious to virtuous cycling.",
-        "displayName": "体制転換イベント",
+        "description": "An append-only event recording a detected regime shift or transition in a societal feedback-loop system.",
+        "displayName": "Regime Shift Event",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "eventId",
+        "primaryKey": "shiftId",
         "properties": {
-          "createdAt": {
+          "actorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.RegimeShiftEvent.createdAt",
+            "displayName": "ActorId",
+            "rid": "ri.RegimeShiftEvent.actorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentState": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CurrentState",
-            "rid": "ri.RegimeShiftEvent.currentState",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegimeShiftEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.RegimeShiftEvent.createdAt",
             "status": {
               "type": "active"
             },
@@ -1672,18 +2171,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventId",
-            "rid": "ri.RegimeShiftEvent.eventId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1708,24 +2195,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTransitioning": {
+          "isReversible": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsTransitioning",
-            "rid": "ri.RegimeShiftEvent.isTransitioning",
+            "displayName": "IsReversible",
+            "rid": "ri.RegimeShiftEvent.isReversible",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "previousState": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PreviousState",
-            "rid": "ri.RegimeShiftEvent.previousState",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegimeShiftEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegimeShiftEvent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityIndex": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SeverityIndex",
+            "rid": "ri.RegimeShiftEvent.severityIndex",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shiftDirection": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShiftDirection",
+            "rid": "ri.RegimeShiftEvent.shiftDirection",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shiftId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShiftId",
+            "rid": "ri.RegimeShiftEvent.shiftId",
             "status": {
               "type": "active"
             },
@@ -1771,14 +2306,14 @@
         },
         "rid": "ri.RegimeShiftEvent",
         "status": "ACTIVE",
-        "titleProperty": "eventId"
+        "titleProperty": "shiftId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SilenJunkanReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1787,10 +2322,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "reviewedFindings",
+          "apiName": "coveredFindings",
           "cardinality": "MANY",
-          "displayName": "reviewedFindings",
-          "linkTypeRid": "ri.SilenJunkanReview.review-covers-finding.CausalLoopFinding",
+          "displayName": "coveredFindings",
+          "linkTypeRid": "ri.SilenJunkanReview.review-covers-findings.CausalLoopFinding",
           "objectTypeApiName": "CausalLoopFinding",
           "status": "ACTIVE"
         }
@@ -1799,8 +2334,8 @@
         "aliases": [],
         "apiName": "SilenJunkanReview",
         "datasources": [],
-        "description": "An internal review record documenting the analysis-only observer's self-audit of its own findings, governance-asymmetry instruments, and disclosure status.",
-        "displayName": "静寂循環レビュー",
+        "description": "An append-only governance-asymmetry instrument recording who observed, when, and what was found, without broadcasting or actuating.",
+        "displayName": "Silent Junkan Review",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1809,6 +2344,18 @@
         "pluralDisplayName": "",
         "primaryKey": "reviewId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenJunkanReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1845,24 +2392,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingsReviewedCount": {
+          "findingsCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "FindingsReviewedCount",
-            "rid": "ri.SilenJunkanReview.findingsReviewedCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceAsymmetryNoted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GovernanceAsymmetryNoted",
-            "rid": "ri.SilenJunkanReview.governanceAsymmetryNoted",
+            "displayName": "FindingsCount",
+            "rid": "ri.SilenJunkanReview.findingsCount",
             "status": {
               "type": "active"
             },
@@ -1875,6 +2410,54 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.SilenJunkanReview.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isDryRun": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsDryRun",
+            "rid": "ri.SilenJunkanReview.isDryRun",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observerActorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObserverActorId",
+            "rid": "ri.SilenJunkanReview.observerActorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenJunkanReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenJunkanReview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1917,18 +2500,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signerStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SignerStatus",
-            "rid": "ri.SilenJunkanReview.signerStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1963,7 +2534,7 @@
     "SocietalStockObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1972,21 +2543,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingFinding",
-          "cardinality": "ONE",
-          "displayName": "containingFinding",
-          "foreignKeyPropertyApiName": "findingId",
-          "linkTypeRid": "ri.CausalLoopFinding.causal-loop-contains-finding.SocietalStockObservation",
+          "apiName": "feedingObservations",
+          "cardinality": "MANY",
+          "displayName": "feedingObservations",
+          "linkTypeRid": "ri.SocietalStockObservation.observation-feeds-loop.CausalLoopFinding",
           "objectTypeApiName": "CausalLoopFinding",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "participatingActor",
-          "cardinality": "ONE",
-          "displayName": "participatingActor",
-          "foreignKeyPropertyApiName": "actorId",
-          "linkTypeRid": "ri.CountryRegionActor.actor-participates-in-loop.SocietalStockObservation",
-          "objectTypeApiName": "CountryRegionActor",
           "status": "ACTIVE"
         }
       ],
@@ -1994,8 +2555,8 @@
         "aliases": [],
         "apiName": "SocietalStockObservation",
         "datasources": [],
-        "description": "An observation of a societal stock variable (e.g., population, waste accumulation, institutional capacity) derived from passive public aggregate data.",
-        "displayName": "社会在庫観測",
+        "description": "An append-only observation of a societal stock variable (e.g., population, waste accumulation, cultural capital) at a given point in time.",
+        "displayName": "Societal Stock Observation",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2004,12 +2565,12 @@
         "pluralDisplayName": "",
         "primaryKey": "observationId",
         "properties": {
-          "actorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorId",
-            "rid": "ri.SocietalStockObservation.actorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocietalStockObservation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2028,12 +2589,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dataProvenance": {
+          "dataSource": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DataProvenance",
-            "rid": "ri.SocietalStockObservation.dataProvenance",
+            "displayName": "DataSource",
+            "rid": "ri.SocietalStockObservation.dataSource",
             "status": {
               "type": "active"
             },
@@ -2064,24 +2625,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingId": {
+          "flowRate": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "FindingId",
-            "rid": "ri.SocietalStockObservation.findingId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "flowDirection": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FlowDirection",
-            "rid": "ri.SocietalStockObservation.flowDirection",
+            "displayName": "FlowRate",
+            "rid": "ri.SocietalStockObservation.flowRate",
             "status": {
               "type": "active"
             },
@@ -2124,12 +2673,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stockName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StockName",
-            "rid": "ri.SocietalStockObservation.stockName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocietalStockObservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocietalStockObservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2142,6 +2703,18 @@
             },
             "displayName": "StockValue",
             "rid": "ri.SocietalStockObservation.stockValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stockVariableName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StockVariableName",
+            "rid": "ri.SocietalStockObservation.stockVariableName",
             "status": {
               "type": "active"
             },
@@ -2178,54 +2751,176 @@
         "titleProperty": "observationId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "junkanSocietalFeedbackLoopGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "junkanSocietalFeedbackLoopGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.junkan-societal-feedback-loop-to-repository-anchor.CausalLoopFinding",
+          "objectTypeApiName": "CausalLoopFinding",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "junkanSocietalFeedbackLoopDomainItems",
+          "cardinality": "MANY",
+          "displayName": "junkanSocietalFeedbackLoopDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.junkan-societal-feedback-loop-to-canonical-parent.CausalLoopFinding",
+          "objectTypeApiName": "CausalLoopFinding",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiJunkan",
-    "description": "An analysis-only ontology for observing societal feedback loops, stocks, flows, and leverage points within the Tamaki artificial organism governance framework.",
+    "description": "Append-only societal feedback-loop observer ontology modelling causal loops, leverage points, regime shifts, and governance-asymmetry instruments for analysis-only hypothesis generation.",
     "displayName": "Junkan Feedback-Loop Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-junkan-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

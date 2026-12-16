@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,175 +34,121 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-junkan under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objCausalLoopFinding = defineObject({
   apiName: "CausalLoopFinding",
-  displayName: "因果ループ発見",
-  pluralDisplayName: "因果ループ発見s",
-  description: "An append-only structured finding describing a reinforcing or balancing causal loop identified through systems-dynamics analysis.",
+  displayName: "Causal Loop Finding",
+  pluralDisplayName: "Causal Loop Findings",
+  description: "An append-only structured finding describing a reinforcing or balancing causal loop detected in societal system-dynamics data.",
   primaryKeyPropertyApiName: "findingId",
   titlePropertyApiName: "findingId",
   implementsInterfaces: interfaceMapping,
   properties: {
     findingId: str(),
     loopType: str(),
-    loopState: str(),
+    loopPolarity: str(),
     confidenceScore: dbl(),
     observedAt: ts(),
     isDisclosedHypothesis: bool(),
-    eventId: str(),
-    leverageId: str(),
-    reviewId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSocietalStockObservation = defineObject({
-  apiName: "SocietalStockObservation",
-  displayName: "社会在庫観測",
-  pluralDisplayName: "社会在庫観測s",
-  description: "An observation of a societal stock variable (e.g., population, waste accumulation, institutional capacity) derived from passive public aggregate data.",
-  primaryKeyPropertyApiName: "observationId",
-  titlePropertyApiName: "observationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    observationId: str(),
-    stockName: str(),
-    stockValue: dbl(),
-    flowDirection: str(),
-    observedAt: ts(),
-    dataProvenance: str(),
-    findingId: str(),
     actorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRegimeShiftEvent = defineObject({
-  apiName: "RegimeShiftEvent",
-  displayName: "体制転換イベント",
-  pluralDisplayName: "体制転換イベントs",
-  description: "A detected event indicating a transition in a societal feedback-loop regime, such as a shift from vicious to virtuous cycling.",
-  primaryKeyPropertyApiName: "eventId",
-  titlePropertyApiName: "eventId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    eventId: str(),
-    previousState: str(),
-    currentState: str(),
-    triggerDescription: str(),
-    detectedAt: ts(),
-    isTransitioning: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objLeveragePointFinding = defineObject({
-  apiName: "LeveragePointFinding",
-  displayName: "レバレッジポイント発見",
-  pluralDisplayName: "レバレッジポイント発見s",
-  description: "A Meadows-style leverage-point candidate identified within a causal loop, indicating where minimal intervention could yield disproportionate systemic effect.",
-  primaryKeyPropertyApiName: "leverageId",
-  titlePropertyApiName: "leverageId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    leverageId: str(),
-    targetLoopId: str(),
-    interventionDescription: str(),
-    expectedEffectMagnitude: dbl(),
-    identifiedAt: ts(),
-    isDryRun: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSilenJunkanReview = defineObject({
-  apiName: "SilenJunkanReview",
-  displayName: "静寂循環レビュー",
-  pluralDisplayName: "静寂循環レビューs",
-  description: "An internal review record documenting the analysis-only observer's self-audit of its own findings, governance-asymmetry instruments, and disclosure status.",
-  primaryKeyPropertyApiName: "reviewId",
-  titlePropertyApiName: "reviewId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
     reviewId: str(),
-    reviewScope: str(),
-    findingsReviewedCount: int(),
-    governanceAsymmetryNoted: bool(),
-    reviewedAt: ts(),
-    signerStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    observationId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -207,211 +156,313 @@ export const objSilenJunkanReview = defineObject({
 
 export const objCountryRegionActor = defineObject({
   apiName: "CountryRegionActor",
-  displayName: "国・地域アクター",
-  pluralDisplayName: "国・地域アクターs",
-  description: "A country or region entity tracked within the junkan feedback-loop analysis, serving as a contextual actor in societal stock and loop observations.",
+  displayName: "Country-Region Actor",
+  pluralDisplayName: "Country-Region Actors",
+  description: "A country or region tracked as an actor within the societal feedback-loop model, with demographic and governance context.",
   primaryKeyPropertyApiName: "actorId",
   titlePropertyApiName: "actorId",
   implementsInterfaces: interfaceMapping,
   properties: {
     actorId: str(),
-    regionName: str(),
-    isicSectorCode: str(),
-    demographicProfile: str(),
-    governanceLevel: int(),
+    regionCode: str(),
+    populationEstimate: int(),
+    governanceAsymmetryIndex: dbl(),
     lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCausalLoopContainsFinding = defineLink({
-  apiName: "causalLoopContainsFinding",
-  one: {
-    object: objCausalLoopFinding,
-    metadata: {
-      apiName: "stockObservations",
-      displayName: "stockObservations",
-      pluralDisplayName: "stockObservations",
-      visibility: "NORMAL",
-    },
+export const objLeveragePointFinding = defineObject({
+  apiName: "LeveragePointFinding",
+  displayName: "Leverage Point Finding",
+  pluralDisplayName: "Leverage Point Findings",
+  description: "An append-only finding identifying a Meadows-style leverage point candidate within a societal system.",
+  primaryKeyPropertyApiName: "leverageId",
+  titlePropertyApiName: "leverageId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    leverageId: str(),
+    leverageTier: str(),
+    interventionDescription: str(),
+    expectedImpactScore: dbl(),
+    identifiedAt: ts(),
+    requiresGovernanceReview: bool(),
+    findingId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objSocietalStockObservation,
-    metadata: {
-      apiName: "containingFinding",
-      displayName: "containingFinding",
-      pluralDisplayName: "containingFinding",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "findingId",
 });
 
-export const linkRegimeShiftAffectsLoop = defineLink({
-  apiName: "regimeShiftAffectsLoop",
-  one: {
-    object: objRegimeShiftEvent,
-    metadata: {
-      apiName: "affectedFindings",
-      displayName: "affectedFindings",
-      pluralDisplayName: "affectedFindings",
-      visibility: "NORMAL",
-    },
+export const objRegimeShiftEvent = defineObject({
+  apiName: "RegimeShiftEvent",
+  displayName: "Regime Shift Event",
+  pluralDisplayName: "Regime Shift Events",
+  description: "An append-only event recording a detected regime shift or transition in a societal feedback-loop system.",
+  primaryKeyPropertyApiName: "shiftId",
+  titlePropertyApiName: "shiftId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    shiftId: str(),
+    shiftDirection: str(),
+    triggerDescription: str(),
+    severityIndex: dbl(),
+    detectedAt: ts(),
+    isReversible: bool(),
+    actorId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objCausalLoopFinding,
-    metadata: {
-      apiName: "triggeringEvent",
-      displayName: "triggeringEvent",
-      pluralDisplayName: "triggeringEvent",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "eventId",
 });
 
-export const linkLeveragePointTargetsLoop = defineLink({
-  apiName: "leveragePointTargetsLoop",
-  one: {
-    object: objLeveragePointFinding,
-    metadata: {
-      apiName: "targetedFindings",
-      displayName: "targetedFindings",
-      pluralDisplayName: "targetedFindings",
-      visibility: "NORMAL",
-    },
+export const objSilenJunkanReview = defineObject({
+  apiName: "SilenJunkanReview",
+  displayName: "Silent Junkan Review",
+  pluralDisplayName: "Silent Junkan Reviews",
+  description: "An append-only governance-asymmetry instrument recording who observed, when, and what was found, without broadcasting or actuating.",
+  primaryKeyPropertyApiName: "reviewId",
+  titlePropertyApiName: "reviewId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    reviewId: str(),
+    observerActorId: str(),
+    reviewScope: str(),
+    findingsCount: int(),
+    reviewedAt: ts(),
+    isDryRun: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objCausalLoopFinding,
-    metadata: {
-      apiName: "sourceLeveragePoint",
-      displayName: "sourceLeveragePoint",
-      pluralDisplayName: "sourceLeveragePoint",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "leverageId",
 });
 
-export const linkReviewCoversFinding = defineLink({
-  apiName: "reviewCoversFinding",
-  one: {
-    object: objSilenJunkanReview,
-    metadata: {
-      apiName: "reviewedFindings",
-      displayName: "reviewedFindings",
-      pluralDisplayName: "reviewedFindings",
-      visibility: "NORMAL",
-    },
+export const objSocietalStockObservation = defineObject({
+  apiName: "SocietalStockObservation",
+  displayName: "Societal Stock Observation",
+  pluralDisplayName: "Societal Stock Observations",
+  description: "An append-only observation of a societal stock variable (e.g., population, waste accumulation, cultural capital) at a given point in time.",
+  primaryKeyPropertyApiName: "observationId",
+  titlePropertyApiName: "observationId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    observationId: str(),
+    stockVariableName: str(),
+    stockValue: dbl(),
+    flowRate: dbl(),
+    observedAt: ts(),
+    dataSource: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objCausalLoopFinding,
-    metadata: {
-      apiName: "reviewingRecord",
-      displayName: "reviewingRecord",
-      pluralDisplayName: "reviewingRecord",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "reviewId",
 });
 
-export const linkActorParticipatesInLoop = defineLink({
-  apiName: "actorParticipatesInLoop",
+export const linkActorProducesFinding = defineLink({
+  apiName: "actorProducesFinding",
   one: {
     object: objCountryRegionActor,
     metadata: {
-      apiName: "stockObservations",
-      displayName: "stockObservations",
-      pluralDisplayName: "stockObservations",
+      apiName: "producedFindings",
+      displayName: "producedFindings",
+      pluralDisplayName: "producedFindings",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSocietalStockObservation,
+    object: objCausalLoopFinding,
     metadata: {
-      apiName: "participatingActor",
-      displayName: "participatingActor",
-      pluralDisplayName: "participatingActor",
+      apiName: "producingActor",
+      displayName: "producingActor",
+      pluralDisplayName: "producingActor",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "actorId",
 });
 
+export const linkFindingIdentifiesLeverage = defineLink({
+  apiName: "findingIdentifiesLeverage",
+  one: {
+    object: objCausalLoopFinding,
+    metadata: {
+      apiName: "identifiedLeveragePoints",
+      displayName: "identifiedLeveragePoints",
+      pluralDisplayName: "identifiedLeveragePoints",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objLeveragePointFinding,
+    metadata: {
+      apiName: "identifyingFinding",
+      displayName: "identifyingFinding",
+      pluralDisplayName: "identifyingFinding",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "findingId",
+});
+
+export const linkActorExperiencesShift = defineLink({
+  apiName: "actorExperiencesShift",
+  one: {
+    object: objCountryRegionActor,
+    metadata: {
+      apiName: "experiencedShifts",
+      displayName: "experiencedShifts",
+      pluralDisplayName: "experiencedShifts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRegimeShiftEvent,
+    metadata: {
+      apiName: "experiencingActor",
+      displayName: "experiencingActor",
+      pluralDisplayName: "experiencingActor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "actorId",
+});
+
+export const linkReviewCoversFindings = defineLink({
+  apiName: "reviewCoversFindings",
+  one: {
+    object: objSilenJunkanReview,
+    metadata: {
+      apiName: "coveredFindings",
+      displayName: "coveredFindings",
+      pluralDisplayName: "coveredFindings",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCausalLoopFinding,
+    metadata: {
+      apiName: "coveringReview",
+      displayName: "coveringReview",
+      pluralDisplayName: "coveringReview",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "reviewId",
+});
+
+export const linkObservationFeedsLoop = defineLink({
+  apiName: "observationFeedsLoop",
+  one: {
+    object: objSocietalStockObservation,
+    metadata: {
+      apiName: "feedingObservations",
+      displayName: "feedingObservations",
+      pluralDisplayName: "feedingObservations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCausalLoopFinding,
+    metadata: {
+      apiName: "fedLoopFinding",
+      displayName: "fedLoopFinding",
+      pluralDisplayName: "fedLoopFinding",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "observationId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "junkanSocietalFeedbackLoopToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "junkanSocietalFeedbackLoopGovernedRecords",
+      displayName: "junkanSocietalFeedbackLoopGovernedRecords",
+      pluralDisplayName: "junkanSocietalFeedbackLoopGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCausalLoopFinding,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "junkanSocietalFeedbackLoopToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "junkanSocietalFeedbackLoopDomainItems",
+      displayName: "junkanSocietalFeedbackLoopDomainItems",
+      pluralDisplayName: "junkanSocietalFeedbackLoopDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCausalLoopFinding,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRecordCausalLoopFinding = defineCreateObjectAction({
   objectType: objCausalLoopFinding,
   apiName: "record-causal-loop-finding",
-  displayName: "記録因果ループ発見",
-  description: "Appends a new causal-loop finding to the junkan observation record, classifying loop state and confidence.",
+  displayName: "Record Causal Loop Finding",
+  description: "Appends a new causal-loop finding to the ontology, classifying loop type, polarity, and confidence.",
   status: "active",
   parameterConfiguration: {
     findingId: reqStr(),
     loopType: reqStr(),
-    loopState: reqStr(),
+    loopPolarity: reqStr(),
     confidenceScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDetectRegimeShift = defineCreateObjectAction({
-  objectType: objRegimeShiftEvent,
-  apiName: "detect-regime-shift",
-  displayName: "検出体制転換",
-  description: "Records a detected regime-shift event when a causal loop transitions between states.",
-  status: "active",
-  parameterConfiguration: {
-    eventId: reqStr(),
-    previousState: reqStr(),
-    currentState: reqStr(),
-    triggerDescription: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionIdentifyLeveragePoint = defineCreateObjectAction({
-  objectType: objLeveragePointFinding,
-  apiName: "identify-leverage-point",
-  displayName: "特定レバレッジポイント",
-  description: "Identifies and records a Meadows-style leverage-point candidate within an existing causal loop.",
-  status: "active",
-  parameterConfiguration: {
-    leverageId: reqStr(),
-    targetLoopId: reqStr(),
-    interventionDescription: reqStr(),
-    expectedEffectMagnitude: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionConductSilenReview = defineCreateObjectAction({
-  objectType: objSilenJunkanReview,
-  apiName: "conduct-silen-review",
-  displayName: "実施静寂レビュー",
-  description: "Initiates a self-audit review cycle for junkan's own findings and governance-asymmetry instruments.",
-  status: "active",
-  parameterConfiguration: {
-    reviewId: reqStr(),
-    reviewScope: reqStr(),
-    findingsReviewedCount: reqInt(),
-    governanceAsymmetryNoted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -423,14 +474,90 @@ export const actionConductSilenReview = defineCreateObjectAction({
 export const actionUpdateCountryRegionActor = defineCreateObjectAction({
   objectType: objCountryRegionActor,
   apiName: "update-country-region-actor",
-  displayName: "更新国地域アクター",
-  description: "Updates demographic, governance, or sector metadata for a tracked country-region actor.",
+  displayName: "Update Country-Region Actor",
+  description: "Updates demographic estimates, governance-asymmetry index, or activity status for a tracked actor.",
   status: "active",
   parameterConfiguration: {
     actorId: reqStr(),
-    regionName: reqStr(),
-    isicSectorCode: reqStr(),
-    demographicProfile: reqStr(),
+    regionCode: reqStr(),
+    populationEstimate: reqInt(),
+    governanceAsymmetryIndex: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIdentifyLeveragePoint = defineCreateObjectAction({
+  objectType: objLeveragePointFinding,
+  apiName: "identify-leverage-point",
+  displayName: "Identify Leverage Point",
+  description: "Records a Meadows-style leverage-point candidate linked to an existing causal-loop finding.",
+  status: "active",
+  parameterConfiguration: {
+    leverageId: reqStr(),
+    leverageTier: reqStr(),
+    interventionDescription: reqStr(),
+    expectedImpactScore: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDetectRegimeShift = defineCreateObjectAction({
+  objectType: objRegimeShiftEvent,
+  apiName: "detect-regime-shift",
+  displayName: "Detect Regime Shift",
+  description: "Logs a detected regime shift event with direction, trigger, severity, and reversibility assessment.",
+  status: "active",
+  parameterConfiguration: {
+    shiftId: reqStr(),
+    shiftDirection: reqStr(),
+    triggerDescription: reqStr(),
+    severityIndex: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionConductSilenReview = defineCreateObjectAction({
+  objectType: objSilenJunkanReview,
+  apiName: "conduct-silen-review",
+  displayName: "Conduct Silent Junkan Review",
+  description: "Creates an append-only governance-asymmetry review instrument covering specified findings and scope.",
+  status: "active",
+  parameterConfiguration: {
+    reviewId: reqStr(),
+    observerActorId: reqStr(),
+    reviewScope: reqStr(),
+    findingsCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionLogSocietalStockObservation = defineCreateObjectAction({
+  objectType: objSocietalStockObservation,
+  apiName: "log-societal-stock-observation",
+  displayName: "Log Societal Stock Observation",
+  description: "Records a new societal stock observation with value, flow rate, and data provenance.",
+  status: "active",
+  parameterConfiguration: {
+    observationId: reqStr(),
+    stockVariableName: reqStr(),
+    stockValue: reqDbl(),
+    flowRate: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

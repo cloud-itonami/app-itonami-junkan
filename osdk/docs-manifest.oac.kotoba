@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-junkan
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.junkansocietalfeedbackloop.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-junkan")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 19749)
+    (:md/sha256 "926ce9cac06f637a56589420a18cc4b36957ff3f517d954543f6444a23b9199a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 5277)
+    (:md/sha256 "1b83986cea786f6e7fd6d93f2e3288733f39930d2e4c68d209176aeecbadf7ec"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6622)
+    (:md/sha256 "fdf447a86af7041ccfae9495a99ff283cc9fe4fe74307917c369dc8c1deb368f"))
+
+)

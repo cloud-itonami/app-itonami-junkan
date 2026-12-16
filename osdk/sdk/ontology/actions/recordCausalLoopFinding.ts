@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordCausalLoopFinding {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actorId: {
+      displayName: 'ActorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
@@ -28,12 +40,6 @@ export namespace recordCausalLoopFinding {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    eventId: {
-      displayName: 'EventId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,14 +65,8 @@ export namespace recordCausalLoopFinding {
       nullable: true;
       type: 'boolean';
     };
-    leverageId: {
-      displayName: 'LeverageId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    loopState: {
-      displayName: 'LoopState';
+    loopPolarity: {
+      displayName: 'LoopPolarity';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,11 +77,29 @@ export namespace recordCausalLoopFinding {
       nullable: false;
       type: 'string';
     };
+    observationId: {
+      displayName: 'ObservationId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     observedAt: {
       displayName: 'ObservedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     reviewId: {
       displayName: 'ReviewId';
@@ -104,16 +122,18 @@ export namespace recordCausalLoopFinding {
   };
 
   /**
-   * Appends a new causal-loop finding to the junkan observation record, classifying loop state and confidence.
+   * Appends a new causal-loop finding to the ontology, classifying loop type, polarity, and confidence.
    */
   export interface Params {
+    readonly actorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly eventId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -123,13 +143,17 @@ export namespace recordCausalLoopFinding {
 
     readonly isDisclosedHypothesis?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly leverageId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly loopState: ActionParam.PrimitiveType<'string'>;
+    readonly loopPolarity: ActionParam.PrimitiveType<'string'>;
 
     readonly loopType: ActionParam.PrimitiveType<'string'>;
 
+    readonly observationId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reviewId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -141,7 +165,7 @@ export namespace recordCausalLoopFinding {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends a new causal-loop finding to the junkan observation record, classifying loop state and confidence.
+     * Appends a new causal-loop finding to the ontology, classifying loop type, polarity, and confidence.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordCausalLoopFinding.Params,
@@ -156,24 +180,27 @@ export namespace recordCausalLoopFinding {
 }
 
 /**
- * Appends a new causal-loop finding to the junkan observation record, classifying loop state and confidence.
+ * Appends a new causal-loop finding to the ontology, classifying loop type, polarity, and confidence.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [actorId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [eventId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} findingId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isDisclosedHypothesis]
- * @param {ActionParam.PrimitiveType<"string">} [leverageId]
- * @param {ActionParam.PrimitiveType<"string">} loopState
+ * @param {ActionParam.PrimitiveType<"string">} loopPolarity
  * @param {ActionParam.PrimitiveType<"string">} loopType
+ * @param {ActionParam.PrimitiveType<"string">} [observationId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [reviewId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -181,8 +208,8 @@ export namespace recordCausalLoopFinding {
 export interface recordCausalLoopFinding extends ActionDefinition<recordCausalLoopFinding.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordCausalLoopFinding';
-    description: 'Appends a new causal-loop finding to the junkan observation record, classifying loop state and confidence.';
-    displayName: '記録因果ループ発見';
+    description: 'Appends a new causal-loop finding to the ontology, classifying loop type, polarity, and confidence.';
+    displayName: 'Record Causal Loop Finding';
     modifiedEntities: {
       CausalLoopFinding: {
         created: true;

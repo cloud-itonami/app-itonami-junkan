@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CausalLoopFinding } from './CausalLoopFinding.js';
-import type { CountryRegionActor } from './CountryRegionActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,33 +17,33 @@ import type {
 
 export namespace SocietalStockObservation {
   export type PropertyKeys =
-    | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dataProvenance'
+    | 'dataSource'
     | 'egressPermitted'
     | 'executionMode'
-    | 'findingId'
-    | 'flowDirection'
+    | 'flowRate'
     | 'governanceStatus'
     | 'observationId'
     | 'observedAt'
-    | 'stockName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stockValue'
+    | 'stockVariableName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingFinding: $SingleLinkAccessor<CausalLoopFinding>;
-    readonly participatingActor: $SingleLinkAccessor<CountryRegionActor>;
+    readonly feedingObservations: CausalLoopFinding.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,9 +53,9 @@ export namespace SocietalStockObservation {
     /**
      *   property status: active
      *
-     *   display name: 'DataProvenance'
+     *   display name: 'DataSource'
      */
-    readonly dataProvenance: $PropType['string'] | undefined;
+    readonly dataSource: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +71,9 @@ export namespace SocietalStockObservation {
     /**
      *   property status: active
      *
-     *   display name: 'FindingId'
+     *   display name: 'FlowRate'
      */
-    readonly findingId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FlowDirection'
-     */
-    readonly flowDirection: $PropType['string'] | undefined;
+    readonly flowRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -102,15 +95,27 @@ export namespace SocietalStockObservation {
     /**
      *   property status: active
      *
-     *   display name: 'StockName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly stockName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'StockValue'
      */
     readonly stockValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StockVariableName'
+     */
+    readonly stockVariableName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,8 +158,8 @@ export interface SocietalStockObservation extends $ObjectTypeDefinition {
     strictProps: SocietalStockObservation.StrictProps;
     requiredProps: 'observationId';
     apiName: 'SocietalStockObservation';
-    description: 'An observation of a societal stock variable (e.g., population, waste accumulation, institutional capacity) derived from passive public aggregate data.';
-    displayName: '社会在庫観測';
+    description: 'An append-only observation of a societal stock variable (e.g., population, waste accumulation, cultural capital) at a given point in time.';
+    displayName: 'Societal Stock Observation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,14 +167,13 @@ export interface SocietalStockObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingFinding: $ObjectMetadata.Link<CausalLoopFinding, false>;
-      participatingActor: $ObjectMetadata.Link<CountryRegionActor, false>;
+      feedingObservations: $ObjectMetadata.Link<CausalLoopFinding, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'observationId';
@@ -178,9 +182,9 @@ export interface SocietalStockObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +194,9 @@ export interface SocietalStockObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DataProvenance'
+       *   display name: 'DataSource'
        */
-      dataProvenance: $PropertyDef<'string', 'nullable', 'single'>;
+      dataSource: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,15 +212,9 @@ export interface SocietalStockObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingId'
+       *   display name: 'FlowRate'
        */
-      findingId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FlowDirection'
-       */
-      flowDirection: $PropertyDef<'string', 'nullable', 'single'>;
+      flowRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,15 +236,27 @@ export interface SocietalStockObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StockName'
+       *   display name: 'OntologyVerificationState'
        */
-      stockName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'StockValue'
        */
       stockValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StockVariableName'
+       */
+      stockVariableName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

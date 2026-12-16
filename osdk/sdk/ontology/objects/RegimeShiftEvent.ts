@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CausalLoopFinding } from './CausalLoopFinding.js';
+import type { CountryRegionActor } from './CountryRegionActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,46 @@ import type {
 
 export namespace RegimeShiftEvent {
   export type PropertyKeys =
+    | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentState'
     | 'detectedAt'
     | 'egressPermitted'
-    | 'eventId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTransitioning'
-    | 'previousState'
+    | 'isReversible'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'severityIndex'
+    | 'shiftDirection'
+    | 'shiftId'
     | 'triggerDescription'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedFindings: CausalLoopFinding.ObjectSet;
+    readonly experiencingActor: $SingleLinkAccessor<CountryRegionActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'ActorId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly actorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrentState'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly currentState: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +72,6 @@ export namespace RegimeShiftEvent {
     /**
      *   property status: active
      *
-     *   display name: 'EventId'
-     */
-    readonly eventId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,15 +84,39 @@ export namespace RegimeShiftEvent {
     /**
      *   property status: active
      *
-     *   display name: 'IsTransitioning'
+     *   display name: 'IsReversible'
      */
-    readonly isTransitioning: $PropType['boolean'] | undefined;
+    readonly isReversible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreviousState'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly previousState: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityIndex'
+     */
+    readonly severityIndex: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShiftDirection'
+     */
+    readonly shiftDirection: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShiftId'
+     */
+    readonly shiftId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -128,17 +156,17 @@ export interface RegimeShiftEvent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RegimeShiftEvent';
-  primaryKeyApiName: 'eventId';
+  primaryKeyApiName: 'shiftId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RegimeShiftEvent.ObjectSet;
     props: RegimeShiftEvent.Props;
     linksType: RegimeShiftEvent.Links;
     strictProps: RegimeShiftEvent.StrictProps;
-    requiredProps: 'eventId';
+    requiredProps: 'shiftId';
     apiName: 'RegimeShiftEvent';
-    description: 'A detected event indicating a transition in a societal feedback-loop regime, such as a shift from vicious to virtuous cycling.';
-    displayName: '体制転換イベント';
+    description: 'An append-only event recording a detected regime shift or transition in a societal feedback-loop system.';
+    displayName: 'Regime Shift Event';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +174,36 @@ export interface RegimeShiftEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedFindings: $ObjectMetadata.Link<CausalLoopFinding, true>;
+      experiencingActor: $ObjectMetadata.Link<CountryRegionActor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'eventId';
+    primaryKeyApiName: 'shiftId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorId'
+       */
+      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentState'
-       */
-      currentState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +219,6 @@ export interface RegimeShiftEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventId'
-       */
-      eventId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,15 +231,39 @@ export interface RegimeShiftEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTransitioning'
+       *   display name: 'IsReversible'
        */
-      isTransitioning: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isReversible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreviousState'
+       *   display name: 'OntologyVerificationState'
        */
-      previousState: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityIndex'
+       */
+      severityIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShiftDirection'
+       */
+      shiftDirection: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShiftId'
+       */
+      shiftId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +285,7 @@ export interface RegimeShiftEvent extends $ObjectTypeDefinition {
     };
     rid: 'ri.RegimeShiftEvent';
     status: 'ACTIVE';
-    titleProperty: 'eventId';
+    titleProperty: 'shiftId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const RegimeShiftEvent = {
   type: 'object',
   apiName: 'RegimeShiftEvent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'eventId',
+  primaryKeyApiName: 'shiftId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RegimeShiftEvent',

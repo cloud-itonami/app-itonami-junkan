@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace detectRegimeShift {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actorId: {
+      displayName: 'ActorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentState: {
-      displayName: 'CurrentState';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     detectedAt: {
       displayName: 'DetectedAt';
@@ -35,12 +41,6 @@ export namespace detectRegimeShift {
       nullable: false;
       type: 'boolean';
     };
-    eventId: {
-      displayName: 'EventId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,14 +53,38 @@ export namespace detectRegimeShift {
       nullable: false;
       type: 'string';
     };
-    isTransitioning: {
-      displayName: 'IsTransitioning';
+    isReversible: {
+      displayName: 'IsReversible';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    previousState: {
-      displayName: 'PreviousState';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severityIndex: {
+      displayName: 'SeverityIndex';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    shiftDirection: {
+      displayName: 'ShiftDirection';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    shiftId: {
+      displayName: 'ShiftId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,26 +110,34 @@ export namespace detectRegimeShift {
   };
 
   /**
-   * Records a detected regime-shift event when a causal loop transitions between states.
+   * Logs a detected regime shift event with direction, trigger, severity, and reversibility assessment.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly actorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly currentState: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly detectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly eventId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTransitioning?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isReversible?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly previousState: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityIndex: ActionParam.PrimitiveType<'double'>;
+
+    readonly shiftDirection: ActionParam.PrimitiveType<'string'>;
+
+    readonly shiftId: ActionParam.PrimitiveType<'string'>;
 
     readonly triggerDescription: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace detectRegimeShift {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a detected regime-shift event when a causal loop transitions between states.
+     * Logs a detected regime shift event with direction, trigger, severity, and reversibility assessment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: detectRegimeShift.Params,
@@ -132,21 +164,25 @@ export namespace detectRegimeShift {
 }
 
 /**
- * Records a detected regime-shift event when a causal loop transitions between states.
+ * Logs a detected regime shift event with direction, trigger, severity, and reversibility assessment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [actorId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentState
  * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} eventId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isTransitioning]
- * @param {ActionParam.PrimitiveType<"string">} previousState
+ * @param {ActionParam.PrimitiveType<"boolean">} [isReversible]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} severityIndex
+ * @param {ActionParam.PrimitiveType<"string">} shiftDirection
+ * @param {ActionParam.PrimitiveType<"string">} shiftId
  * @param {ActionParam.PrimitiveType<"string">} triggerDescription
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,8 +190,8 @@ export namespace detectRegimeShift {
 export interface detectRegimeShift extends ActionDefinition<detectRegimeShift.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'detectRegimeShift';
-    description: 'Records a detected regime-shift event when a causal loop transitions between states.';
-    displayName: '検出体制転換';
+    description: 'Logs a detected regime shift event with direction, trigger, severity, and reversibility assessment.';
+    displayName: 'Detect Regime Shift';
     modifiedEntities: {
       RegimeShiftEvent: {
         created: true;

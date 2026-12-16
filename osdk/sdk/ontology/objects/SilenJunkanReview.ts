@@ -17,24 +17,33 @@ import type {
 
 export namespace SilenJunkanReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'findingsReviewedCount'
-    | 'governanceAsymmetryNoted'
+    | 'findingsCount'
     | 'governanceStatus'
+    | 'isDryRun'
+    | 'observerActorId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewedAt'
     | 'reviewId'
     | 'reviewScope'
-    | 'signerStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewedFindings: CausalLoopFinding.ObjectSet;
+    readonly coveredFindings: CausalLoopFinding.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,21 +65,39 @@ export namespace SilenJunkanReview {
     /**
      *   property status: active
      *
-     *   display name: 'FindingsReviewedCount'
+     *   display name: 'FindingsCount'
      */
-    readonly findingsReviewedCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GovernanceAsymmetryNoted'
-     */
-    readonly governanceAsymmetryNoted: $PropType['boolean'] | undefined;
+    readonly findingsCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsDryRun'
+     */
+    readonly isDryRun: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ObserverActorId'
+     */
+    readonly observerActorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,12 +116,6 @@ export namespace SilenJunkanReview {
      *   display name: 'ReviewScope'
      */
     readonly reviewScope: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SignerStatus'
-     */
-    readonly signerStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface SilenJunkanReview extends $ObjectTypeDefinition {
     strictProps: SilenJunkanReview.StrictProps;
     requiredProps: 'reviewId';
     apiName: 'SilenJunkanReview';
-    description: "An internal review record documenting the analysis-only observer's self-audit of its own findings, governance-asymmetry instruments, and disclosure status.";
-    displayName: '静寂循環レビュー';
+    description: 'An append-only governance-asymmetry instrument recording who observed, when, and what was found, without broadcasting or actuating.';
+    displayName: 'Silent Junkan Review';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +167,24 @@ export interface SilenJunkanReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewedFindings: $ObjectMetadata.Link<CausalLoopFinding, true>;
+      coveredFindings: $ObjectMetadata.Link<CausalLoopFinding, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'reviewId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,21 +206,39 @@ export interface SilenJunkanReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingsReviewedCount'
+       *   display name: 'FindingsCount'
        */
-      findingsReviewedCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GovernanceAsymmetryNoted'
-       */
-      governanceAsymmetryNoted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      findingsCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsDryRun'
+       */
+      isDryRun: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ObserverActorId'
+       */
+      observerActorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,12 +257,6 @@ export interface SilenJunkanReview extends $ObjectTypeDefinition {
        *   display name: 'ReviewScope'
        */
       reviewScope: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SignerStatus'
-       */
-      signerStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
